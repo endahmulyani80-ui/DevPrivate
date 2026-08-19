@@ -1,0 +1,25 @@
+-- ==============================================
+-- SCRIPT: DEV PRIVATE
+-- Diubah dari Sapphire Private → Dev Private
+-- ==============================================
+
+task.spawn(function()
+    local success, source = pcall(function()
+        return game:HttpGet("https://raw.githubusercontent.com/Dogs233/SapphirePrivateee/refs/heads/main/SapphirePrivateee.lua.txt")
+    end)
+    
+    if not success or not source then
+        warn("❌ Gagal memuat script!")
+        return
+    end
+    
+    -- 🔄 Ganti SEMUA nama di dalam script
+    source = source:gsub("Sapphire Private", "Dev Private")
+    source = source:gsub("SapphirePrivate", "DevPrivate")
+    source = source:gsub("Sapphire", "Dev Private")
+    
+    -- ✅ Jalankan dengan nama baru
+    loadstring(source)()
+    
+    print("✅ Nama berhasil diubah: Sapphire Private → Dev Private")
+end)
